@@ -1,0 +1,92 @@
+@font-face { font-family: "Barlow Condensed"; font-weight: 600; src: url(fonts/BarlowCondensed-SemiBold.woff2); font-display: swap; }
+@font-face { font-family: "Inter"; src: url(fonts/Inter-Regular.woff2); font-display: swap; }
+@font-face { font-family: "Inter"; font-weight: 700; src: url(fonts/Inter-Bold.woff2); font-display: swap; }
+
+/* The studio: the ident's black, bone and lightning. */
+:root { --ground: #121014; --bone: #eee8dc; --soft: #a8a199; --bolt: #00f5d4; }
+* { box-sizing: border-box; }
+html { background: var(--ground); }
+body { margin: 0; color: var(--bone); font: 18px/1.65 Inter, system-ui, sans-serif; }
+a { color: inherit; text-underline-offset: 4px; }
+a:hover { color: var(--bolt); }
+:focus-visible { outline: 3px solid var(--bolt); outline-offset: 4px; }
+p, h1, h2, h3, ul { margin: 0; }
+ul { list-style: none; padding: 0; }
+img, video { display: block; width: 100%; height: auto; }
+.small { font-size: 14.5px; color: var(--soft); }
+header { padding: 72px 24px 56px; }
+header h1 { width: min(560px, 82vw); margin: 0 auto; line-height: 0; }
+.about, footer, .plain main, .home { max-width: 700px; margin: 0 auto; padding: 0 24px; }
+.about { padding-bottom: 96px; }
+.about h2 { display: flex; align-items: center; gap: 12px; font: 600 28px/1 "Barlow Condensed", Inter, sans-serif; margin-bottom: 20px; }
+.about h2::before { content: ""; width: 15px; height: 32px; background: var(--bolt); clip-path: polygon(36.5% 3.6%, 51% 0, 97% 0, 67% 43.5%, 100% 43.5%, 0 100%, 29% 58%, 0 58%); }
+.about p + p { margin-top: 16px; }
+
+/* The ident (ST-1), once every eight seconds: outlined with its bolts, struck shut, filled, then gone for a moment. Its beats are the
+   game's: 0.30 s, 1.05 s and 1.45 s. */
+.ident { display: block; width: 100%; height: auto; overflow: visible; }
+.ident .line { fill: var(--ground); stroke: var(--bone); stroke-width: 5.2; }
+.ident .cover { fill: var(--ground); }
+.ident .fill { fill: var(--bone); }
+.ident .bolts { fill: var(--bolt); opacity: 0; filter: drop-shadow(0 0 9px #00f5d48c); }
+@media (prefers-reduced-motion: no-preference) {
+  .ident:not(.still) { animation: word 8s infinite; }
+  .ident:not(.still) .fill { animation: fill 8s infinite; }
+  .ident:not(.still) .bolts { animation: bolts 8s infinite; }
+  .ident:not(.still) g[class^="g"] { animation: close 8s infinite; }
+  .g1 { --open: -155.1px; } .g2 { --open: -54.4px; } .g3 { --open: -46.4px; } .g4 { --open: 54.4px; } .g5 { --open: 155.1px; }
+}
+@keyframes word { 0%, 1.8% { opacity: 0; } 3.8%, 96% { opacity: 1; } 99%, 100% { opacity: 0; } }
+@keyframes close { 0%, 27% { transform: translateX(var(--open)); animation-timing-function: cubic-bezier(.9, 0, 1, 1); } 28.1%, 100% { transform: none; } }
+@keyframes fill { 0%, 32.4% { opacity: 0; } 33.8%, 100% { opacity: 1; } }
+@keyframes bolts { 0%, 3.1% { opacity: 0; fill: #c8fff4; } 3.8% { opacity: 1; fill: #c8fff4; } 7%, 26.5% { opacity: 1; fill: var(--bolt); } 27.8% { opacity: 1; fill: #c8fff4; } 28.1%, 100% { opacity: 0; } }
+
+/* The game: its own room, with its art, its paper and its tickets. */
+.game { background: #1a1614; padding-bottom: 72px; position: relative; }
+.art { height: clamp(260px, 33vw, 620px); object-fit: cover; object-position: 20% 30%; -webkit-mask: linear-gradient(#000 60%, #0000); mask: linear-gradient(#000 60%, #0000); }
+.in { max-width: 1000px; margin: 0 auto; padding: 0 24px; position: relative; }
+.game h2 { width: min(460px, 82vw); margin-top: -64px; }
+.kind { font: 600 22px/1.2 "Barlow Condensed", Inter, sans-serif; color: #f0a94a; margin: 18px 0 10px; }
+.lead { font-size: 21px; line-height: 1.55; max-width: 34em; }
+.steam { display: inline-block; margin: 8px 0 12px; padding: 14px 26px; background: var(--bolt); color: #0a0a0b; font: 600 22px/1.2 "Barlow Condensed", Inter, sans-serif; text-decoration: none; border-radius: 3px; }
+.steam:hover { background: var(--bone); color: #0a0a0b; }
+.title { font: 600 32px/1.1 "Barlow Condensed", Inter, sans-serif; margin: 64px 0 20px; }
+.show .title { max-width: 1000px; margin-left: auto; margin-right: auto; padding: 0 24px; }
+.slides { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px max(24px, calc((100vw - 952px) / 2)) 16px; scrollbar-width: thin; scrollbar-color: #6b5d50 #0000; }
+.slides li { flex: 0 0 min(952px, calc(100vw - 48px)); scroll-snap-align: center; }
+.slides img, .slides video { aspect-ratio: 16 / 9; background: #0a0a0b; border-radius: 3px; }
+.arrows { max-width: 1000px; margin: 4px auto 0; padding: 0 24px; display: flex; gap: 10px; }
+.arrows[hidden] { display: none; }
+.arrows button { width: 52px; height: 44px; border: 1px solid #6b5d50; border-radius: 3px; background: none; color: var(--bone); font-size: 20px; cursor: pointer; }
+.arrows button:hover { border-color: var(--bolt); color: var(--bolt); }
+.features { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; margin-bottom: 24px; }
+.features li { grid-column: span 2; background: #e8e2cf; color: #1f1a17; padding: 20px 24px 22px; -webkit-mask: radial-gradient(circle 9px at 0 50%, #0000 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle 9px at 100% 50%, #0000 98%, #000) right / 51% 100% no-repeat; mask: radial-gradient(circle 9px at 0 50%, #0000 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle 9px at 100% 50%, #0000 98%, #000) right / 51% 100% no-repeat; }
+.features li:nth-child(n+4) { grid-column: span 3; }
+.features h3 { font: 600 25px/1.15 "Barlow Condensed", Inter, sans-serif; margin-bottom: 6px; }
+.features p { font-size: 16px; line-height: 1.5; }
+.game .in > .small { max-width: 46em; }
+.show + .in { margin-top: 48px; }
+
+footer { padding-top: 56px; padding-bottom: 56px; text-align: center; }
+footer .small + .small { margin-top: 6px; }
+.links { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 36px; margin-bottom: 28px; }
+.links a { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 700; }
+.links svg { width: 20px; height: 20px; fill: currentColor; }
+
+.home { padding-top: 40px; }
+.home .ident { width: 150px; }
+.plain main { padding-top: 32px; padding-bottom: 72px; }
+.plain h1, .plain h2 { font-family: "Barlow Condensed", Inter, sans-serif; font-weight: 600; line-height: 1.15; }
+.plain h1 { font-size: 42px; margin: 24px 0 12px; }
+.plain h2 { font-size: 25px; margin: 28px 0 6px; }
+.plain p { margin-bottom: 12px; overflow-wrap: anywhere; }
+
+@media (max-width: 760px) {
+  body { font-size: 17px; }
+  header { padding: 48px 20px 40px; }
+  .about { padding-bottom: 64px; }
+  .game h2 { margin-top: -44px; }
+  .lead { font-size: 19px; }
+  .features { grid-template-columns: 1fr; }
+  .features li, .features li:nth-child(n+4) { grid-column: auto; }
+}
