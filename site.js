@@ -5,7 +5,7 @@ if (slides && arrows) {
   arrows.addEventListener('click', (event) => {
     const step = Number(event.target.dataset.step);
     if (!step) return;
-    slides.querySelector('video').pause();
+    slides.querySelectorAll('video').forEach(video => video.pause());
     slides.scrollBy({ left: step * slides.querySelector('li').offsetWidth, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   });
 }
